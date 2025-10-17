@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Змейка - Игра</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <script src="frontend/frontend/js/auth.js"></script>
+    <script src="frontend/frontend/js/game.js"></script>
+    <script src="frontend/frontend/js/ui.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Экран авторизации -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="game-title">
+                    <h1>🐍 Змейка</h1>
+                    <p class="subtitle">Классическая игра с таблицей рекордов</p>
+                </div>
+                
+                <!-- Форма входа -->
+                <div id="login-form" class="form-container active">
+                    <h2>Вход в игру</h2>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <input type="email" id="login-email" placeholder=" " required>
+                            <label for="login-email">Email</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="login-password" placeholder=" " required>
+                            <label for="login-password">Пароль</label>
+                        </div>
+                        <button type="submit" class="btn-primary">Войти в игру</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Нет аккаунта? <button type="button" id="show-register" class="link-btn">Зарегистрироваться</button></p>
+                    </div>
+                </div>
+
+                <!-- Форма регистрации -->
+                <div id="register-form" class="form-container">
+                    <h2>Регистрация</h2>
+                    <form id="registerForm">
+                        <div class="name-row">
+                            <div class="input-group">
+                                <input type="text" id="reg-firstname" placeholder=" " required>
+                                <label for="reg-firstname">Имя</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="reg-lastname" placeholder=" " required>
+                                <label for="reg-lastname">Фамилия</label>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="reg-email" placeholder=" " required>
+                            <label for="reg-email">Email</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="reg-username" placeholder=" " required>
+                            <label for="reg-username">Имя пользователя</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="reg-password" placeholder=" " required>
+                            <label for="reg-password">Пароль</label>
+                        </div>
+                        
+                        <div class="password-requirements">
+                            <p class="requirements-title">Требования к паролю:</p>
+                            <ul>
+                                <li>Минимум 6 символов</li>
+                                <li>Рекомендуется использовать буквы и цифры</li>
+                            </ul>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Создать аккаунт</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Уже есть аккаунт? <button type="button" id="show-login" class="link-btn">Войти</button></p>
+                    </div>
+                </div>
+
+                <!-- Сообщения -->
+                <div id="message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen">
+            <!-- Шапка игры -->
+            <header class="game-header">
+                <div class="user-welcome">
+                    <span class="welcome-text">Добро пожаловать,</span>
+                    <span id="user-display" class="username"></span>
+                </div>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Счет:</span>
+                        <span id="current-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Уровень:</span>
+                        <span id="current-level" class="stat-value">1</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-secondary">Выйти</button>
+            </header>
+
+            <!-- Основной игровой контент -->
+            <main class="game-main">
+                <div class="game-area">
+                    <div class="canvas-container">
+                        <canvas id="game-canvas" width="400" height="400"></canvas>
+                        <div id="game-over" class="game-over hidden">
+                            <div class="game-over-content">
+                                <h2>Игра окончена!</h2>
+                                <p class="final-score">Ваш счет: <span id="final-score">0</span></p>
+                                <button id="restart-btn" class="btn-primary">Играть снова</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-controls">
+                        <p class="controls-hint">Управление: стрелки ← ↑ → ↓</p>
+                    </div>
+                </div>
+
+                <!-- Боковая панель с результатами -->
+                <aside class="sidebar">
+                    <!-- Личные результаты -->
+                    <section class="scores-section">
+                        <h3>🏆 Ваши лучшие результаты</h3>
+                        <div id="user-scores-list" class="scores-list">
+                            <div class="empty-scores">Играйте чтобы установить рекорд!</div>
+                        </div>
+                    </section>
+
+                    <!-- Таблица лидеров -->
+                    <section class="leaderboard-section">
+                        <h3>📊 Таблица лидеров</h3>
+                        <div id="leaderboard-list" class="leaderboard-list">
+                            <div class="loading">Загрузка...</div>
+                        </div>
+                    </section>
+                </aside>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
